@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ER Construction Wala | Premium Builders</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul {
+      list-style: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== COLORS ===== */
+    :root {
+      --navy: #0a1a2f;
+      --navy-light: #152a45;
+      --orange: #f58025;
+      --orange-hover: #d96b1a;
+      --gray: #6b7a8a;
+      --gray-light: #eef2f7;
+      --gray-bg: #f8fafc;
+      --white: #ffffff;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.15);
+      --radius: 12px;
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(245, 128, 37, 0.4);
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover {
+      background: var(--orange-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(245, 128, 37, 0.5);
+    }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 50px;
+      border: 2px solid #fff;
+      cursor: pointer;
+      transition: all var(--transition);
+      letter-spacing: 0.3px;
+    }
+    .btn-outline:hover {
+      background: #fff;
+      color: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-header .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--orange);
+      background: rgba(245, 128, 37, 0.1);
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== STICKY NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 26, 47, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 0;
+      transition: all var(--transition);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .navbar.scrolled {
+      background: rgba(10, 26, 47, 0.98);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+      padding: 10px 0;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .navbar .logo i {
+      color: var(--orange);
+      font-size: 1.8rem;
+    }
+    .navbar .logo span {
+      color: var(--orange);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--orange);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover {
+      color: #fff;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-links .nav-cta {
+      background: var(--orange);
+      color: #fff;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav-links .nav-cta:hover {
+      background: var(--orange-hover);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+    .nav-links .nav-cta::after {
+      display: none;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background: #fff;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .float-buttons {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+    .float-buttons a {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: transform var(--transition);
+    }
+    .float-buttons a:hover {
+      transform: scale(1.1);
+    }
+    .float-whatsapp {
+      background: #25d366;
+    }
+    .float-phone {
+      background: #0077b5;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      background: var(--navy);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        linear-gradient(135deg, rgba(10, 26, 47, 0.92) 0%, rgba(10, 26, 47, 0.75) 100%),
+        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+    }
+    .hero .container {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .hero-content h1 .highlight {
+      color: var(--orange);
+      position: relative;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 500px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero-stats .stat-item .number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+      line-height: 1;
+    }
+    .hero-stats .stat-item .label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    .hero-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+      background: var(--navy-light);
+      aspect-ratio: 4/3;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      padding: 100px 0;
+      background: var(--gray-bg);
+    }
+    .about .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4/3;
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .about-content .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--orange);
+      background: rgba(245, 128, 37, 0.1);
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+    .about-content h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .about-content p {
+      color: var(--gray);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      margin-top: 24px;
+    }
+    .about-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .about-features li i {
+      color: var(--orange);
+      font-size: 1.1rem;
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      padding: 100px 0;
+      background: #fff;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 30px;
+    }
+    .service-card {
+      background: var(--gray-bg);
+      padding: 36px 28px;
+      border-radius: var(--radius);
+      text-align: center;
+      transition: all var(--transition);
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gray-light);
+      background: #fff;
+    }
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+    .service-card .icon {
+      font-size: 3.2rem;
+      color: var(--orange);
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .service-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ===== PORTFOLIO ===== */
+    .portfolio {
+      padding: 100px 0;
+      background: var(--gray-bg);
+    }
+    .portfolio-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    .portfolio-filters button {
+      background: transparent;
+      border: none;
+      padding: 8px 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+    }
+    .portfolio-filters button.active,
+    .portfolio-filters button:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .portfolio-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--gray-light);
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .portfolio-item:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition);
+    }
+    .portfolio-item:hover img {
+      transform: scale(1.05);
+    }
+    .portfolio-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 26, 47, 0.85), transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .portfolio-item:hover .overlay {
+      opacity: 1;
+    }
+    .portfolio-item .overlay h4 {
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .portfolio-item .overlay span {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.85rem;
+    }
+
+    /* ===== WHY CHOOSE US ===== */
+    .why-choose {
+      padding: 100px 0;
+      background: var(--navy);
+      color: #fff;
+    }
+    .why-choose .section-header h2 {
+      color: #fff;
+    }
+    .why-choose .section-header p {
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .why-choose .section-header .tag {
+      background: rgba(245, 128, 37, 0.2);
+      color: var(--orange);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .stat-card .number {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--orange);
+      display: block;
+      line-height: 1;
+    }
+    .stat-card .label {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 500;
+      margin-top: 8px;
+    }
+    .why-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background var(--transition);
+    }
+    .why-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .why-item i {
+      font-size: 1.8rem;
+      color: var(--orange);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .why-item h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .why-item p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      padding: 100px 0;
+      background: #fff;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+    .testimonial-card {
+      background: var(--gray-bg);
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      border: 1px solid transparent;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gray-light);
+      background: #fff;
+    }
+    .testimonial-card .stars {
+      color: #f59e0b;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .testimonial-card blockquote {
+      font-size: 1rem;
+      color: var(--navy);
+      line-height: 1.7;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .testimonial-card .client {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-card .client .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gray-light);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .testimonial-card .client .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .testimonial-card .client .info h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .testimonial-card .client .info span {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    /* ===== TEAM ===== */
+    .team {
+      padding: 100px 0;
+      background: var(--gray-bg);
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+    .team-card {
+      text-align: center;
+      background: #fff;
+      padding: 28px 20px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+    }
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+    .team-card .photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      background: var(--gray-light);
+      border: 4px solid var(--orange);
+    }
+    .team-card .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .team-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .team-card .role {
+      font-size: 0.9rem;
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      padding: 100px 0;
+      background: #fff;
+    }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-form {
+      background: var(--gray-bg);
+      padding: 40px 36px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .contact-form h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .contact-form .form-group {
+      margin-bottom: 18px;
+    }
+    .contact-form label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--gray-light);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: border var(--transition);
+      background: #fff;
+      color: var(--navy);
+    }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(245, 128, 37, 0.15);
+    }
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .contact-form .btn-primary {
+      width: 100%;
+      text-align: center;
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .contact-info h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .contact-info .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .contact-info .info-item i {
+      width: 44px;
+      height: 44px;
+      background: var(--gray-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+    .contact-info .info-item .text {
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .contact-info .info-item .text small {
+      display: block;
+      font-weight: 400;
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+    .map-container {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-top: 12px;
+      aspect-ratio: 16/9;
+      background: var(--gray-light);
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 30px;
+    }
+    .footer-brand .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .footer-brand .logo i {
+      color: var(--orange);
+    }
+    .footer-brand .logo span {
+      color: var(--orange);
+    }
+    .footer-brand p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 300px;
+    }
+    .footer h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .footer ul li {
+      margin-bottom: 10px;
+    }
+    .footer ul li a {
+      transition: color var(--transition);
+      font-size: 0.9rem;
+    }
+    .footer ul li a:hover {
+      color: var(--orange);
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: all var(--transition);
+      font-size: 1rem;
+    }
+    .footer-social a:hover {
+      background: var(--orange);
+      transform: translateY(-3px);
+    }
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+      .about .container {
+        grid-template-columns: 1fr;
+      }
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--navy);
+        flex-direction: column;
+        padding: 80px 32px 32px;
+        gap: 20px;
+        transition: right 0.4s ease;
+        box-shadow: -8px 0 40px rgba(0, 0, 0, 0.3);
+        align-items: flex-start;
+      }
+      .nav-links.open {
+        right: 0;
+      }
+      .nav-links a {
+        font-size: 1.1rem;
+      }
+      .hamburger {
+        display: flex;
+        z-index: 1001;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      .about-content h2 {
+        font-size: 2rem;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+      .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 1.9rem;
+      }
+      .hero-stats .stat-item .number {
+        font-size: 1.5rem;
+      }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .contact-form {
+        padding: 24px 18px;
+      }
+      .container {
+        padding: 0 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <i class="fas fa-hard-hat"></i>
+        Build<span>Master</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#team">Team</a>
+        <a href="#contact" class="nav-cta">Get a Quote</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== FLOATING BUTTONS ===== -->
+  <div class="float-buttons">
+    <a href="#" class="float-whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:+1234567890" class="float-phone" aria-label="Call"><i class="fas fa-phone-alt"></i></a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <h1>
+          Building Dreams <br />
+          <span class="highlight">With Precision</span>
+        </h1>
+        <p>
+          From residential homes to commercial landmarks, we deliver
+          quality craftsmanship that stands the test of time.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">
+            <i class="fas fa-pencil-alt" style="margin-right: 8px;"></i> Get Free Quote
+          </a>
+          <a href="#portfolio" class="btn-outline">View Our Work</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="number" data-count="320">0</span>
+            <span class="label">Projects Completed</span>
+          </div>
+          <div class="stat-item">
+            <span class="number" data-count="18">0</span>
+            <span class="label">Years Experience</span>
+          </div>
+          <div class="stat-item">
+            <span class="number" data-count="240">0</span>
+            <span class="label">Happy Clients</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Construction site" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-image reveal-left">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team at work" loading="lazy" />
+      </div>
+      <div class="about-content reveal-right">
+        <span class="tag">About Us</span>
+        <h2>Excellence in Every <br />Project We Undertake</h2>
+        <p>
+          At BuildMaster, we combine decades of industry expertise with
+          a passion for innovation. We treat every project — big or small —
+          with the same dedication to quality, safety, and client satisfaction.
+        </p>
+        <p>
+          Our team of certified professionals works closely with you from
+          concept to completion, ensuring your vision becomes reality.
+        </p>
+        <ul class="about-features">
+          <li><i class="fas fa-check-circle"></i> Licensed &amp; Insured</li>
+          <li><i class="fas fa-check-circle"></i> 18+ Years Experience</li>
+          <li><i class="fas fa-check-circle"></i> Award-Winning Designs</li>
+          <li><i class="fas fa-check-circle"></i> 5-Year Warranty</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">What We Do</span>
+        <h2>Our Services</h2>
+        <p>Comprehensive construction solutions tailored to your needs.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal" style="transition-delay:0.05s;">
+          <div class="icon"><i class="fas fa-home"></i></div>
+          <h3>Residential Construction</h3>
+          <p>Custom homes, additions, and renovations designed for modern living.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.10s;">
+          <div class="icon"><i class="fas fa-building"></i></div>
+          <h3>Commercial Construction</h3>
+          <p>Office buildings, retail spaces, and industrial facilities built to last.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.15s;">
+          <div class="icon"><i class="fas fa-hammer"></i></div>
+          <h3>Renovation &amp; Remodeling</h3>
+          <p>Transform existing spaces with modern upgrades and smart layouts.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.20s;">
+          <div class="icon"><i class="fas fa-palette"></i></div>
+          <h3>Interior Design</h3>
+          <p>Beautiful, functional interiors that reflect your style and personality.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.25s;">
+          <div class="icon"><i class="fas fa-clipboard-list"></i></div>
+          <h3>Project Management</h3>
+          <p>End-to-end coordination, budgeting, and quality control for peace of mind.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.30s;">
+          <div class="icon"><i class="fas fa-helmet-safety"></i></div>
+          <h3>Safety &amp; Compliance</h3>
+          <p>Rigorous safety protocols and full regulatory compliance on every site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Our Work</span>
+        <h2>Project Portfolio</h2>
+        <p>Explore some of our recent projects across different sectors.</p>
+      </div>
+      <div class="portfolio-filters reveal">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="residential">Residential</button>
+        <button data-filter="commercial">Commercial</button>
+        <button data-filter="renovation">Renovation</button>
+        <button data-filter="interior">Interior Design</button>
+      </div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why-choose" id="why-choose">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Why BuildMaster</span>
+        <h2>Built on Trust &amp; Quality</h2>
+        <p>We don't just build structures — we build relationships.</p>
+      </div>
+      <div class="stats-grid reveal">
+        <div class="stat-card">
+          <span class="number" data-count="320">0</span>
+          <span class="label">Projects Delivered</span>
+        </div>
+        <div class="stat-card">
+          <span class="number" data-count="18">0</span>
+          <span class="label">Years in Business</span>
+        </div>
+        <div class="stat-card">
+          <span class="number" data-count="240">0</span>
+          <span class="label">Satisfied Clients</span>
+        </div>
+        <div class="stat-card">
+          <span class="number" data-count="98">0</span>
+          <span class="label">Client Satisfaction (%)</span>
+        </div>
+      </div>
+      <div class="why-list reveal">
+        <div class="why-item">
+          <i class="fas fa-award"></i>
+          <div>
+            <h4>Certified Excellence</h4>
+            <p>Licensed, insured, and certified by leading industry bodies.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <h4>On-Time Delivery</h4>
+            <p>We respect your timeline and deliver projects on schedule.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <i class="fas fa-handshake"></i>
+          <div>
+            <h4>Transparent Process</h4>
+            <p>Clear communication, detailed estimates, and no hidden costs.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <i class="fas fa-leaf"></i>
+          <div>
+            <h4>Sustainable Practices</h4>
+            <p>Eco-friendly materials and energy-efficient building methods.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Testimonials</span>
+        <h2>What Our Clients Say</h2>
+        <p>Real feedback from people we've had the pleasure of working with.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal" style="transition-delay:0.05s;">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <blockquote>“BuildMaster transformed our outdated home into a modern masterpiece. Their attention to detail and communication were outstanding.”</blockquote>
+          <div class="client">
+            <div class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" loading="lazy" /></div>
+            <div class="info">
+              <h4>Sarah Mitchell</h4>
+              <span>Homeowner, Toronto</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:0.10s;">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <blockquote>“They completed our commercial office build ahead of schedule and under budget. The quality is unmatched.”</blockquote>
+          <div class="client">
+            <div class="avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" loading="lazy" /></div>
+            <div class="info">
+              <h4>James Carter</h4>
+              <span>CEO, Carter Enterprises</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:0.15s;">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <blockquote>“The interior design team understood our vision perfectly. Our new restaurant looks incredible and has been a huge hit.”</blockquote>
+          <div class="client">
+            <div class="avatar"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client" loading="lazy" /></div>
+            <div class="info">
+              <h4>Elena Rodriguez</h4>
+              <span>Restaurant Owner, Vancouver</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEAM ===== -->
+  <section class="team" id="team">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Meet the Team</span>
+        <h2>Our Expert Leadership</h2>
+        <p>Dedicated professionals with a passion for building excellence.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal" style="transition-delay:0.05s;">
+          <div class="photo"><img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Team member" loading="lazy" /></div>
+          <h4>Michael Reynolds</h4>
+          <div class="role">Founder &amp; CEO</div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.10s;">
+          <div class="photo"><img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Team member" loading="lazy" /></div>
+          <h4>Laura Chen</h4>
+          <div class="role">Lead Architect</div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.15s;">
+          <div class="photo"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Team member" loading="lazy" /></div>
+          <h4>David Okonkwo</h4>
+          <div class="role">Project Manager</div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.20s;">
+          <div class="photo"><img src="https://randomuser.me/api/portraits/women/29.jpg" alt="Team member" loading="lazy" /></div>
+          <h4>Sophia Patel</h4>
+          <div class="role">Interior Design Lead</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="tag">Get in Touch</span>
+        <h2>Let's Build Together</h2>
+        <p>Reach out for a free consultation and quote. We'll respond within 24 hours.</p>
+      </div>
+      <div class="contact-wrapper">
+        <div class="contact-form reveal-left">
+          <h3><i class="fas fa-paper-plane" style="color: var(--orange); margin-right: 8px;"></i> Send a Message</h3>
+          <form id="contactForm" action="#" method="POST">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="(555) 000-9999" />
+            </div>
+            <div class="form-group">
+              <label for="projectType">Project Type</label>
+              <select id="projectType">
+                <option value="residential">Residential</option>
+                <option value="commercial">Commercial</option>
+                <option value="renovation">Renovation</option>
+                <option value="interior">Interior Design</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Project Details</label>
+              <textarea id="message" placeholder="Tell us about your project..." rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Send Message
+            </button>
+          </form>
+        </div>
+        <div class="contact-info reveal-right">
+          <h3>Contact Information</h3>
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div class="text">
+              123 Builder Ave, Suite 200<br />
+              <small>Toronto, ON M5V 2L6</small>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone-alt"></i>
+            <div class="text">
+              (416) 555-0199<br />
+              <small>Mon–Fri, 8:00 AM – 6:00 PM</small>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div class="text">
+              info@buildmaster.com<br />
+              <small>We reply within 24 hours</small>
+            </div>
+          </div>
+          <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.097639889813!2d-79.38324918430246!3d43.65322697912005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34d68bf33a9b%3A0x15edd8c4de1c7550!2sToronto%2C%20ON!5e0!3m2!1sen!2sca!4v1690000000000!5m2!1sen!2sca" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Map"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <i class="fas fa-hard-hat"></i>
+            Build<span>Master</span>
+          </div>
+          <p>Delivering exceptional construction services with integrity, innovation, and an unwavering commitment to quality.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Residential</a></li>
+            <li><a href="#services">Commercial</a></li>
+            <li><a href="#services">Renovation</a></li>
+            <li><a href="#services">Interior Design</a></li>
+            <li><a href="#services">Project Management</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Service Areas</h4>
+          <ul>
+            <li>Toronto</li>
+            <li>Vancouver</li>
+            <li>Calgary</li>
+            <li>Montreal</li>
+            <li>Ottawa</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 BuildMaster Construction. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ============================================================
+    // 1. NAVBAR
+    // ============================================================
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ============================================================
+    // 2. SMOOTH SCROLL
+    // ============================================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          window.scrollTo({
+            top: target.getBoundingClientRect().top + window.scrollY - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // ============================================================
+    // 3. SCROLL REVEAL
+    // ============================================================
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ============================================================
+    // 4. COUNTER ANIMATION
+    // ============================================================
+    const counters = document.querySelectorAll('[data-count]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-count'), 10);
+          let current = 0;
+          const increment = Math.ceil(target / 60);
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              el.textContent = target;
+              clearInterval(timer);
+            } else {
+              el.textContent = current;
+            }
+          }, 20);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // ============================================================
+    // 5. PORTFOLIO
+    // ============================================================
+    const portfolioData = [
+      { id: 1, title: 'Modern Family Home', category: 'residential',
+      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+      { id: 2, title: 'Downtown Office Tower', category: 'commercial',
+      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+      { id: 3, title: 'Heritage Home Renovation', category: 'renovation',
+      image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+      { id: 4, title: 'Minimalist Interior Design', category: 'interior',
+      image: 'https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+      { id: 5, title: 'Luxury Condo Development', category: 'residential',
+      image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+      { id: 6, title: 'Retail Store Buildout', category: 'commercial',
+      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+      { id: 7, title: 'Kitchen & Bath Remodel', category: 'renovation',
+      image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+      { id: 8, title: 'Modern Office Interiors', category: 'interior',
+      image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+      { id: 9, title: 'Mixed-Use Complex', category: 'commercial',
+      image: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    const grid = document.getElementById('portfolioGrid');
+    const filterButtons = document.querySelectorAll('.portfolio-filters button');
+
+    function renderPortfolio(filter = 'all') {
+      const filtered = filter === 'all' ? portfolioData : portfolioData.filter(item => item.category === filter);
+      grid.innerHTML = filtered.map(item => `
+            <div class="portfolio-item">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" />
+              <div class="overlay">
+                <h4>${item.title}</h4>
+                <span>${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</span>
+              </div>
+            </div>
+          `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPortfolio(btn.getAttribute('data-filter'));
+      });
+    });
+    renderPortfolio('all');
+
+    // ============================================================
+    // 6. CONTACT FORM
+    // ============================================================
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (name && email) {
+        alert(`Thank you, ${name}! Your message has been sent. We'll get back to you soon.`);
+        this.reset();
+      } else {
+        alert('Please fill in your name and email address.');
+      }
+    });
+
+    console.log('🚧 BuildMaster Construction — Premium site loaded.');
+  </script>
+</body>
+</html>
